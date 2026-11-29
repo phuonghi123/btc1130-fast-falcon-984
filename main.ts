@@ -23,7 +23,7 @@
 
 import { BPS, runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
-const RSI_LEN = 2;
+const RSI_LEN = 3;
 const RSI_BUY_BELOW = 5;
 const RSI_SELL_ABOVE = 80;
 /** An RSI exit only fires once the position is worth at least this much of
@@ -32,10 +32,10 @@ const RSI_SELL_ABOVE = 80;
 const RSI_EXIT_MIN_GAIN: readonly [bigint, bigint] = [1005n, 1000n];
 /** Take-profit: value worth 1012/1000 of cost (+1.2%). */
 const TAKE_PROFIT: readonly [bigint, bigint] = [1012n, 1000n];
-/** Stop: value worth 992/1000 of cost (-0.8%). */
-const STOP_LOSS: readonly [bigint, bigint] = [992n, 1000n];
+/** Stop: value worth 988/1000 of cost (-1.2%). */
+const STOP_LOSS: readonly [bigint, bigint] = [988n, 1000n];
 /** Longest a position may sit open, in bars, before the time stop fires. */
-const MAX_HOLD_BARS = 90;
+const MAX_HOLD_BARS = 240;
 /** Fraction of equity staked per entry, in bps (60%). */
 const STAKE_BPS = 6_000n;
 const MAX_SLIPPAGE_BPS = 100;
