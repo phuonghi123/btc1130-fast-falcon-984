@@ -23,13 +23,13 @@
 
 import { BPS, runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
-const RSI_LEN = 2;
+const RSI_LEN = 3;
 const RSI_BUY_BELOW = 10;
-const RSI_SELL_ABOVE = 60;
-/** Take-profit: value worth 1009/1000 of cost (+0.9%). */
-const TAKE_PROFIT: readonly [bigint, bigint] = [1009n, 1000n];
-/** Stop: value worth 985/1000 of cost (-1.5%). */
-const STOP_LOSS: readonly [bigint, bigint] = [985n, 1000n];
+const RSI_SELL_ABOVE = 75;
+/** Take-profit: value worth 1015/1000 of cost (+1.5%). */
+const TAKE_PROFIT: readonly [bigint, bigint] = [1015n, 1000n];
+/** Stop: value worth 980/1000 of cost (-2.0%). */
+const STOP_LOSS: readonly [bigint, bigint] = [980n, 1000n];
 /** Longest a position may sit open, in bars, before the time stop fires. */
 const MAX_HOLD_BARS = 240;
 /** Fraction of equity staked per entry, in bps (60%). */
@@ -47,6 +47,8 @@ interface RsiState {
 const rsiBySymbol = new Map<string, RsiState>();
 /** Batch seq at which each currently held position was first seen. */
 const heldSince = new Map<string, number>();
+/** RSI at the previous bar per symbol, for cross-down entry triggering. */
+const prevRsi = new Map<string, number | null>();
 
 function feed(bar: Bar): void {
   let s = rsiBySymbol.get(bar.symbol);
@@ -123,9 +125,16 @@ await runBars({
         if (exitReason(state, symbol, held, r)) {
           sells.push({ side: 'sell', symbol, qty: held.qty, max_slippage_bps: MAX_SLIPPAGE_BPS });
         }
-      } else if (r < RSI_BUY_BELOW) {
-        entries.push(symbol);
+      } else {
+        // Edge trigger: only the bar RSI first crosses down through the
+        // threshold counts. A slide that keeps RSI pinned low does not
+        // re-enter after a stop-out until RSI has recovered and crossed again.
+        const before = prevRsi.get(symbol);
+        if (r < RSI_BUY_BELOW && before !== null && before !== undefined && before >= RSI_BUY_BELOW) {
+          entries.push(symbol);
+        }
       }
+      prevRsi.set(symbol, r);
     }
 
     const orders: (SellInput | BuyInput)[] = sells.slice(0, caps.max_orders_per_bar);
