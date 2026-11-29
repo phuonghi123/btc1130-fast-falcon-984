@@ -32,8 +32,8 @@ const RSI_SELL_ABOVE = 80;
 const RSI_EXIT_MIN_GAIN: readonly [bigint, bigint] = [1005n, 1000n];
 /** Take-profit: value worth 1012/1000 of cost (+1.2%). */
 const TAKE_PROFIT: readonly [bigint, bigint] = [1012n, 1000n];
-/** Stop: value worth 980/1000 of cost (-2.0%). */
-const STOP_LOSS: readonly [bigint, bigint] = [980n, 1000n];
+/** Stop: value worth 970/1000 of cost (-3.0%). */
+const STOP_LOSS: readonly [bigint, bigint] = [970n, 1000n];
 /** Longest a position may sit open, in bars, before the time stop fires. */
 const MAX_HOLD_BARS = 240;
 /** Fraction of equity staked per entry, in bps (60%). */
