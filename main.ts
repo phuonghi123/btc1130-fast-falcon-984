@@ -27,11 +27,11 @@ const RSI_LEN = 2;
 const RSI_BUY_BELOW = 5;
 const RSI_SELL_ABOVE = 90;
 /** An RSI exit only fires once the position is worth at least this much of
- *  its cost (1005/1000, +0.5%), so the recovery exit never locks in a gain
+ *  its cost (1015/1000, +1.5%), so the recovery exit never locks in a gain
  *  smaller than the round-trip friction. */
-const RSI_EXIT_MIN_GAIN: readonly [bigint, bigint] = [1005n, 1000n];
-/** Take-profit: value worth 1015/1000 of cost (+1.5%). */
-const TAKE_PROFIT: readonly [bigint, bigint] = [1015n, 1000n];
+const RSI_EXIT_MIN_GAIN: readonly [bigint, bigint] = [1015n, 1000n];
+/** Take-profit: value worth 1030/1000 of cost (+3.0%). */
+const TAKE_PROFIT: readonly [bigint, bigint] = [1030n, 1000n];
 /** Stop: value worth 970/1000 of cost (-3.0%). */
 const STOP_LOSS: readonly [bigint, bigint] = [970n, 1000n];
 /** Longest a position may sit open, in bars, before the time stop fires. */
