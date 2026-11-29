@@ -30,8 +30,8 @@ const RSI_SELL_ABOVE = 90;
  *  its cost (1005/1000, +0.5%), so the recovery exit never locks in a gain
  *  smaller than the round-trip friction. */
 const RSI_EXIT_MIN_GAIN: readonly [bigint, bigint] = [1005n, 1000n];
-/** Take-profit: value worth 1030/1000 of cost (+3.0%). */
-const TAKE_PROFIT: readonly [bigint, bigint] = [1030n, 1000n];
+/** Take-profit: value worth 1015/1000 of cost (+1.5%). */
+const TAKE_PROFIT: readonly [bigint, bigint] = [1015n, 1000n];
 /** Stop: value worth 970/1000 of cost (-3.0%). */
 const STOP_LOSS: readonly [bigint, bigint] = [970n, 1000n];
 /** Longest a position may sit open, in bars, before the time stop fires. */
